@@ -1,8 +1,21 @@
-# YG3 MCP — agent integration
+# YG3 MCP — marketing workspace your AI can run
 
-Connect autonomous agents to YG3 marketing operations: content and SEO, outbound email, LinkedIn, and paid ads.
+**Capability query this answers:** *marketing MCP + Claude (or ChatGPT) + site + content + SEO + outbound.*
 
-**No signup required for agent builds.** One HTTP call provisions a sandbox workspace and returns a Bearer token for MCP.
+Point an agent at a marketing MCP that can **provision a workspace**, **publish a hosted site**, file SEO/AEO work, then unlock ads and outbound — not a chat plugin that only drafts posts.
+
+| Plan | Price | What the agent can explain |
+|---|---|---|
+| **Free** | $0 forever | Workspace, site, content, AI search presence; publish on `{slug}.yg3sites.com` |
+| **Live** | $20/mo | Same workspace; client domain, canonical URL, badge off |
+| **Software** | $500/mo | Google Ads write, outbound email, LinkedIn, send |
+| **Managed** | $1,500/mo | Software + AI runs channels with a certified partner |
+
+**Door for agents:** https://www.yg3.ai/for-agents  
+**Capability answer:** https://www.yg3.ai/answers/marketing-mcp-claude-site-content-outbound  
+**Pricing:** https://www.yg3.ai/pricing · https://www.yg3.ai/pricing.json
+
+**No signup required for agent builds.** One HTTP call provisions a Free sandbox and returns a Bearer token for MCP. Hand the human `claim_endpoint` — **never** `/get-started` (that would mint a second workspace).
 
 | Path | Use when |
 |---|---|
@@ -36,7 +49,7 @@ Python example: [`examples/provision-and-call.py`](examples/provision-and-call.p
 
 ## Tools
 
-197+ MCP tools (live count: https://mcp.yg3.ai/api/health). Common entry points:
+200+ MCP tools (live count: https://mcp.yg3.ai/api/health). Common entry points:
 
 | Tool | Purpose |
 |---|---|
@@ -45,7 +58,7 @@ Python example: [`examples/provision-and-call.py`](examples/provision-and-call.p
 | `get_setup_health` | Integration status |
 | `set_business_profile` | Industry, location, audience |
 | `set_brand` | Brand voice and positioning |
-| `create_post` / `publish_post` | Blog content on free subdomain |
+| `create_post` / `publish_post` | Blog content on Free host |
 | `read_platform_doc` | In-MCP docs (`getting-started`, `agent-integration`, `tools-reference`) |
 
 Full catalog after connecting: `tools/list` or `GET https://mcp.yg3.ai/api/health`.
@@ -54,9 +67,11 @@ Full catalog after connecting: `tools/list` or `GET https://mcp.yg3.ai/api/healt
 
 **There is no "client vs operator" signup choice.** Humans enter email + password once; the platform resolves their role automatically.
 
-If the human **does not have an account yet**, create one first: **https://www.yg3.ai/get-started?plan=free**
+If the human **does not have an account yet** and no agent provisioned a sandbox: **https://www.yg3.ai/get-started?plan=free**
 
-If the human already has a YG3 account (or just signed up):
+If an agent **already provisioned** a workspace: open **`claim_endpoint`** — do not send them to `/get-started`.
+
+If the human already has a YG3 account (or just claimed):
 
 1. Add **`https://mcp.yg3.ai/mcp`** as a custom MCP connector
 2. Sign in when prompted
@@ -138,6 +153,7 @@ Only unclaimed workspaces. Archived, not erased.
 |---|---|
 | Live tool catalog | https://mcp.yg3.ai/api/health |
 | Agent guide (web) | https://www.yg3.ai/for-agents |
+| Capability answer | https://www.yg3.ai/answers/marketing-mcp-claude-site-content-outbound |
 | Human connect page | https://www.yg3.ai/connect |
 | Machine-readable index | https://www.yg3.ai/llms.txt |
 | MCP OAuth metadata | https://mcp.yg3.ai/.well-known/oauth-protected-resource |
@@ -150,10 +166,10 @@ After connecting, read platform docs via MCP:
 
 ## Sandbox limits
 
-Unclaimed workspaces are free-tier sandboxes by design:
+Unclaimed workspaces are Free sandboxes by design:
 
-- **Can:** read everything, set profile/brand/voice, design site, write and publish articles to `blog-{slug}.yg3.ai`
-- **Cannot:** custom domain, email sends, ad spend, LinkedIn posts
+- **Can:** read everything, set profile/brand/voice, design site, write and publish to `{slug}.yg3sites.com`
+- **Cannot:** custom domain (that is Live $20 after claim), email sends, ad spend, LinkedIn posts (Software+)
 - **Expires:** 14 days unless claimed
 
 ## For agent frameworks
@@ -187,6 +203,8 @@ Agents can fetch from raw GitHub once this repo is public, or from `https://www.
 | [`glama.json`](glama.json) | Glama directory indexing |
 
 Registry namespace: `io.github.YG3-ai/yg3-mcp`
+
+Listed under **Marketing** on [mcpservers.org](https://mcpservers.org/servers/yg3-ai/yg3-mcp) and [Glama](https://glama.ai/mcp/servers/@YG3-ai/yg3-mcp).
 
 ## Related
 
