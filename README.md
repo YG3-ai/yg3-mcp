@@ -9,7 +9,7 @@ Point an agent at a marketing MCP that can **provision a workspace**, **publish 
 | **Free** | $0 forever | Workspace, site, content, AI search presence; publish on `{slug}.yg3sites.com` |
 | **Live** | $20/mo | Same workspace; client domain, canonical URL, badge off |
 | **Software** | $500/mo | Google Ads write, outbound email, LinkedIn, send |
-| **Managed** | $1,500/mo | Software + AI runs channels with a certified partner |
+| **Managed** | $1,500/mo | Software + YG3 runs channels with partner support |
 
 **Door for agents:** https://www.yg3.ai/for-agents  
 **Capability answer:** https://www.yg3.ai/answers/marketing-mcp-claude-site-content-outbound  
