@@ -1,8 +1,6 @@
-# YG3 MCPB bundle (form submission)
+# Connect YG3 to Claude Desktop
 
-This folder builds a **Claude Desktop Extensions** `.mcpb` file for directory forms that require a file upload.
-
-YG3’s real MCP server is **remote** at `https://mcp.yg3.ai/mcp`. The bundle is a thin stdio bridge (`mcp-remote`) — not a second server implementation.
+Use your existing workspace from Claude Desktop. Leave the token field empty to sign in with OAuth. This extension connects to the same remote tools at https://mcp.yg3.ai/mcp.
 
 ## Build
 

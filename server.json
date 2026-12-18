@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.YG3-ai/yg3-mcp",
   "title": "YG3 Marketing MCP",
-  "description": "Marketing MCP: content, SEO, outbound, LinkedIn, ads. Agents provision a sandbox with one POST.",
+  "description": "Shape a story in conversation. Publish through YG3 and see how people respond.",
   "version": "1.0.0",
   "websiteUrl": "https://www.yg3.ai/for-agents",
   "repository": {

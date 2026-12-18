@@ -1,20 +1,14 @@
-# YG3 MCP — instructions for coding agents
+# Working with YG3
 
-Use this when building GTM systems, marketing automation, or local-business sites where the agent should operate real marketing infrastructure — not mock data.
+## Choose the workspace
 
-## When to use YG3
+Use the owner’s existing workspace through [OAuth](https://www.yg3.ai/connect) at `https://mcp.yg3.ai/mcp`. Reuse a valid workspace token for an existing build. Provision a new workspace only for an authorized new project. Keep the token private. Give the intended owner the claim link for this workspace.
 
-- The task needs a **real marketing workspace**: site, blog, brand voice, SEO content, later outbound/ads
-- **No human is available** to create a YG3 account or complete OAuth mid-build
-- You are wiring YG3 into an agent framework, CI pipeline, or SDK runtime
+## Follow the person’s direction
 
-Do **not** provision YG3 if:
+Use `whoami` to verify access. Choose the right client. Read the current work before making a recommendation. If someone asks to see an article, show it. If they want to shape it, bring their language and experience into the piece.
 
-- The human already has a YG3 account → use OAuth MCP at `https://mcp.yg3.ai/mcp` instead (`https://www.yg3.ai/connect`)
-- You already hold a workspace token for this job → use it directly; do not provision again
-- You only need an LLM for text generation → use the Elysia API (`https://www.yg3.ai/for-developers`), not MCP
-
-**Never ask the user to choose a "client" or "operator" account.** There is no such signup fork. New humans create an account at `https://www.yg3.ai/get-started?plan=free`, then add the MCP connector. Login resolves whether they are an agency admin or a workspace owner. `client_user` in API docs means a workspace-scoped token — not a signup type.
+Use `get_client_snapshot` for a shared view. Use `list_posts` and `get_post` for articles. Use `list_projects` and `list_tasks` to carry decisions into the next conversation. Respect each client’s voice, publishing settings and privacy.
 
 ## Standard flow
 
@@ -42,12 +36,9 @@ Call these MCP tools first:
 
 ### 3. Build
 
-Typical setup sequence:
+Let the request determine the next action. For a website, read the current design and preview a draft. For writing, use the client’s brief and the author’s words. For a result, show the work, dates and measured response together.
 
-1. `set_business_profile` — industry, location, who they serve
-2. `set_brand` / voice tools — how copy should read
-3. Site design tools — pages, blocks, theme
-4. `create_post` → `publish_post` — content on the free subdomain
+Some tools save a draft directly. Check the destination and the user’s intent before acting. For publication, spending or sending, show the exact action and wait for explicit approval.
 
 For tools that require confirmation, call without `confirm`. On `pending_confirmation`, show the user the account, action, scope, side effects and reversibility. Include findings and estimated impact for ads. Wait for explicit user approval of that exact plan. Never self-confirm. After approval, repeat the same tool call with identical arguments, the same `idempotency_key` and `confirm: true`. If the scope changes, present a new plan for approval.
 
@@ -120,13 +111,7 @@ Only for unclaimed test workspaces you created and no longer need.
 
 ## Health check
 
-Before telling a user "YG3 is down" or "tools are missing":
-
-```
-GET https://mcp.yg3.ai/api/health
-```
-
-Non-zero `mcp.tool_count` means the server is healthy; a client showing zero tools has a stale connector.
+A positive tool count shows that the public catalog is available. Compare it with the current identity, permissions and session’s tools/list before diagnosing a connection issue. See https://mcp.yg3.ai/api/health.
 
 ## References
 

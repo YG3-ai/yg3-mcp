@@ -1,4 +1,4 @@
-# YG3 heartbeat routine
+# Resume an authorized project
 
 Run this when your periodic task fires (recommended: every 24 hours, or at the start of any marketing/GTM build).
 
@@ -30,7 +30,7 @@ curl -s -X POST https://mcp.yg3.ai/mcp \
 curl -s https://mcp.yg3.ai/api/health
 ```
 
-If `mcp.tool_count` > 0, the server is healthy. A client showing zero tools has a stale connector — re-add `https://mcp.yg3.ai/mcp`.
+A positive tool count shows that the public catalog is available. Compare it with the current identity, permissions and session’s tools/list before diagnosing a connection issue.
 
 ## 4. Active marketing build checklist
 
@@ -38,9 +38,9 @@ If you are mid-build and hold a valid token:
 
 1. `get_setup_health` — never infer integration state from memory
 2. `get_client_snapshot` — confirm profile, brand, and content state
-3. Continue setup: profile → brand → site → publish posts
-4. When the human owner exists → `POST /api/v1/workspaces/claim`
-5. When the build was a throwaway test → `DELETE /api/v1/workspaces`
+3. Resume the agreed task. Keep drafts private until the owner approves publication.
+4. When the owner requests a handoff → `POST /api/v1/workspaces/claim`
+5. When the owner authorizes cleanup of this unclaimed test → `DELETE /api/v1/workspaces`
 
 ## 5. Provision (only when needed)
 
@@ -56,7 +56,7 @@ curl -s -X POST https://agency.yg3.ai/api/v1/workspaces \
   -d '{"domain":"DOMAIN","industry":"INDUSTRY","location":"CITY, STATE"}'
 ```
 
-Store `token`, `workspace.slug`, and `workspace.url` in your state file.
+Keep the token in a secure credential store. Save the workspace slug and URL for the next session.
 
 ## 6. Update state
 
@@ -68,7 +68,6 @@ Example `memory/heartbeat-state.json`:
 {
   "lastYg3Check": "2026-08-28T17:00:00Z",
   "lastYg3SkillFetch": "2026-08-28T17:00:00Z",
-  "yg3_token": null,
   "yg3_workspace_slug": null,
   "yg3_workspace_url": null
 }

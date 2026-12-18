@@ -1,21 +1,23 @@
-# YG3 MCP — marketing workspace your AI can run
+# YG3 for your AI
 
-**Capability query this answers:** *marketing MCP + Claude (or ChatGPT) + site + content + SEO + outbound.*
+Start with what you want people to remember. Work through the idea in conversation. YG3 gives you a place to put it to work.
 
-Point an agent at a marketing MCP that can **provision a workspace**, **publish a hosted site**, file SEO/AEO work, then unlock ads and outbound — not a chat plugin that only drafts posts.
+Write an article in the owner’s voice. Bring the same idea to a landing page, a LinkedIn post or an email. See what people read, how they respond and which conversations become business.
 
-| Plan | Price | What the agent can explain |
+The agency and the owner share the work and the results. Pick up where you left off in the AI you already use.
+
+| Plan | Price | What you can do |
 |---|---|---|
 | **Free** | $0 forever | Workspace, site, content, AI search presence; publish on `{slug}.yg3sites.com` |
 | **Live** | $20/mo | Same workspace; client domain, canonical URL, badge off |
-| **Software** | $500/mo | Google Ads write, outbound email, LinkedIn, send |
+| **Software** | $500/mo | Manage Google Ads, send outreach and publish on LinkedIn |
 | **Managed** | $1,500/mo | Software + YG3 runs channels with partner support |
 
-**Door for agents:** https://www.yg3.ai/for-agents  
-**Capability answer:** https://www.yg3.ai/answers/marketing-mcp-claude-site-content-outbound  
-**Pricing:** https://www.yg3.ai/pricing · https://www.yg3.ai/pricing.json
+**Agent setup** https://www.yg3.ai/for-agents<br>
+**What you can do** https://www.yg3.ai/answers/marketing-mcp-claude-site-content-outbound<br>
+**Pricing** https://www.yg3.ai/pricing · https://www.yg3.ai/pricing.json
 
-**No signup required for agent builds.** One HTTP call provisions a Free sandbox and returns a Bearer token for MCP. Hand the human `claim_endpoint` — **never** `/get-started` (that would mint a second workspace).
+**No signup required for agent builds.** One HTTP call provisions a Free sandbox and returns a Bearer token for MCP. Give the owner `claim_endpoint` — **never** `/get-started` (that would mint a second workspace).
 
 | Path | Use when |
 |---|---|
@@ -49,6 +51,16 @@ Python example: [`examples/provision-and-call.py`](examples/provision-and-call.p
 
 ## Tools
 
+## Choose the workspace
+
+Use the owner’s existing workspace through [OAuth](https://www.yg3.ai/connect) at `https://mcp.yg3.ai/mcp`. Reuse a valid workspace token for an existing build. Provision a new workspace only for an authorized new project. Keep the token private. Give the intended owner the claim link for this workspace.
+
+## Follow the person’s direction
+
+Use `whoami` to verify access. Choose the right client. Read the current work before making a recommendation. If someone asks to see an article, show it. If they want to shape it, bring their language and experience into the piece.
+
+Use `get_client_snapshot` for a shared view. Use `list_posts` and `get_post` for articles. Use `list_projects` and `list_tasks` to carry decisions into the next conversation. Respect each client’s voice, publishing settings and privacy.
+
 200+ MCP tools (live count: https://mcp.yg3.ai/api/health). Common entry points:
 
 | Tool | Purpose |
@@ -56,8 +68,8 @@ Python example: [`examples/provision-and-call.py`](examples/provision-and-call.p
 | `whoami` | Confirm token scope |
 | `get_client_snapshot` | Full workspace state |
 | `get_setup_health` | Integration status |
-| `set_business_profile` | Industry, location, audience |
-| `set_brand` | Brand voice and positioning |
+| `set_business_profile` | Business details for the site |
+| `set_brand` | Visual identity and brand board |
 | `create_post` / `publish_post` | Blog content on Free host |
 | `read_platform_doc` | In-MCP docs (`getting-started`, `agent-integration`, `tools-reference`) |
 
