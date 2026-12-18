@@ -1,6 +1,6 @@
 ---
 name: yg3-marketing-mcp
-description: Provision a YG3 marketing workspace and call 200+ MCP tools for content, SEO, sites, outbound, LinkedIn, and ads. No human signup required.
+description: Shape a story in conversation. Publish through YG3 and see how people respond.
 version: 1.0.0
 metadata:
   openclaw:
@@ -11,16 +11,23 @@ metadata:
     homepage: https://www.yg3.ai/for-agents
 ---
 
-# YG3 Marketing MCP
+# YG3 for your AI
 
-Use YG3 when a build needs **real marketing infrastructure** — site, blog, brand voice, SEO content — not mock data.
+Start with what you want people to remember. Work through the idea in conversation. YG3 gives you a place to put it to work.
 
-## When to use
+Write an article in the owner’s voice. Bring the same idea to a landing page, a LinkedIn post or an email. See what people read, how they respond and which conversations become business.
 
-- Autonomous agent mid-build with **no human** to create a YG3 account or complete OAuth
-- GTM automation, local-business sites, or agent frameworks wiring live marketing ops
+The agency and the owner share the work and the results. Pick up where you left off in the AI you already use.
 
-Do **not** use if the human already has a YG3 account → add OAuth MCP at `https://mcp.yg3.ai/mcp` instead (`https://www.yg3.ai/connect`).
+## Choose the workspace
+
+Use the owner’s existing workspace through [OAuth](https://www.yg3.ai/connect) at `https://mcp.yg3.ai/mcp`. Reuse a valid workspace token for an existing build. Provision a new workspace only for an authorized new project. Keep the token private. Give the intended owner the claim link for this workspace.
+
+## Follow the person’s direction
+
+Use `whoami` to verify access. Choose the right client. Read the current work before making a recommendation. If someone asks to see an article, show it. If they want to shape it, bring their language and experience into the piece.
+
+Use `get_client_snapshot` for a shared view. Use `list_posts` and `get_post` for articles. Use `list_projects` and `list_tasks` to carry decisions into the next conversation. Respect each client’s voice, publishing settings and privacy.
 
 ## Provision (no auth)
 
@@ -88,4 +95,4 @@ python3 examples/provision-and-call.py acme.com Plumbing "Tampa, FL"
 
 ## Sandbox limits
 
-Unclaimed workspaces: free tier, publish to `blog-{slug}.yg3.ai`, expire in 14 days. No custom domain, email sends, ad spend, or LinkedIn posts until claimed/upgraded.
+Unclaimed workspaces: free tier, publish at the returned workspace URL, expire in 14 days. No custom domain, email sends, ad spend, or LinkedIn posts until claimed/upgraded.
