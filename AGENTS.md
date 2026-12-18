@@ -49,7 +49,7 @@ Typical setup sequence:
 3. Site design tools — pages, blocks, theme
 4. `create_post` → `publish_post` — content on the free subdomain
 
-Remember: **every write is two-step** (plan, then `confirm: true` with the same `idempotency_key`).
+For tools that require confirmation, call without `confirm`. On `pending_confirmation`, show the user the account, action, scope, side effects and reversibility. Include findings and estimated impact for ads. Wait for explicit user approval of that exact plan. Never self-confirm. After approval, repeat the same tool call with identical arguments, the same `idempotency_key` and `confirm: true`. If the scope changes, present a new plan for approval.
 
 ### 4. Hand off
 
@@ -116,7 +116,7 @@ Only for unclaimed test workspaces you created and no longer need.
 | `401 invalid_token` | Token expired or revoked — provision a new workspace or re-OAuth |
 | `429 rate_limited` | Too many anonymous provisions this hour — retry later |
 | `upgrade_required` on a write | Free tier boundary — expected, not a bug |
-| `pending_confirmation` | Write plan returned — call again with `confirm: true` |
+| `pending_confirmation` | Show the plan and wait for explicit user approval before confirming. |
 
 ## Health check
 

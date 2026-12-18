@@ -125,7 +125,7 @@ Authorization: Bearer <token>
 
 Methods: `tools/list`, `tools/call`, `resources/read`, `initialize`
 
-**Writes are two-step:** call without `confirm` to get a plan, then call again with `confirm: true` and the same `idempotency_key`.
+For tools that require confirmation, call without `confirm`. On `pending_confirmation`, show the user the account, action, scope, side effects and reversibility. Include findings and estimated impact for ads. Wait for explicit user approval of that exact plan. Never self-confirm. After approval, repeat the same tool call with identical arguments, the same `idempotency_key` and `confirm: true`. If the scope changes, present a new plan for approval.
 
 ### Claim (human takes over)
 
